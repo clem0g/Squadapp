@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squad | Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/"><span class="text-2xl font-bold text-green-600">Squad.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-500 hover:text-green-600 transition">Home</a>
+                    <a href="/connect" class="text-gray-500 hover:text-green-600 transition">Connect</a>
+                    <a href="/squads" class="text-green-600 font-medium">Squads</a> 
+                    <a href="/discussion" class="text-gray-500 hover:text-green-600 transition">Discussion</a>
+                    <a href="/learning" class="text-green-600 font-medium">Learning</a>
+                </div>
+                <div>
+                    <a href ='/profile'><button class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition">Profile</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Header & Search -->
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">Level Up Your Skills</h1>
+            <p class="text-gray-600 mb-8">Curated resources to help you build your next project.</p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-xl mx-auto relative">
+                <input type="text" placeholder="Search for Python, React, Engineering..." class="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-green-500 shadow-sm transition">
+                <span class="absolute left-4 top-3.5 text-gray-400">🔍</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Top Video Tutorials -->
+        <div class="mb-12">
+            <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                <span class="bg-red-100 text-red-600 p-2 rounded-lg mr-3">📺</span>
+                Popular Video Tutorials
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Video Card 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 group">
+                    <div class="h-40 bg-gray-200 relative">
+                        <!-- Placeholder for Thumbnail -->
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-800">
+                            ▶️ Python for Beginners
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-red-600 mb-2 block">YOUTUBE</span>
+                        <h3 class="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">Build a Web App in 60 Mins</h3>
+                        <p class="text-gray-500 text-sm mb-4">Learn Flask and HTML by building a real project from scratch.</p>
+                        <button class="text-green-600 font-medium text-sm hover:underline">Watch Now →</button>
+                    </div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 group">
+                    <div class="h-40 bg-gray-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-800">
+                            ▶️ React Crash Course
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-red-600 mb-2 block">YOUTUBE</span>
+                        <h3 class="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">React JS Full Course 2024</h3>
+                        <p class="text-gray-500 text-sm mb-4">Master the modern frontend stack with this comprehensive guide.</p>
+                        <button class="text-green-600 font-medium text-sm hover:underline">Watch Now →</button>
+                    </div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition border border-gray-100 group">
+                    <div class="h-40 bg-gray-200 relative">
+                        <div class="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-800">
+                            ▶️ Arduino Basics
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs font-bold text-red-600 mb-2 block">YOUTUBE</span>
+                        <h3 class="font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">Arduino Robotics Guide</h3>
+                        <p class="text-gray-500 text-sm mb-4">How to wire servos and sensors for your first robot.</p>
+                        <button class="text-green-600 font-medium text-sm hover:underline">Watch Now →</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Section 2: Recommended Courses -->
+        <div>
+            <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                <span class="bg-blue-100 text-blue-600 p-2 rounded-lg mr-3">🎓</span>
+                Certified Courses
+            </h2>
+
+            <div class="space-y-4">
+                
+                <!-- Course Item 1 -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between hover:border-green-500 transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                        <div class="h-12 w-12 bg-blue-50 rounded-lg flex items-center justify-center text-2xl">⚡️</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900">Google Data Analytics</h3>
+                            <p class="text-sm text-gray-500">Coursera • Professional Certificate</p>
+                        </div>
+                    </div>
+                    <button class="bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-100 transition">View Course</button>
+                </div>
+
+                <!-- Course Item 2 -->
+                <div class="bg-white p-4 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between hover:border-green-500 transition cursor-pointer">
+                    <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                        <div class="h-12 w-12 bg-yellow-50 rounded-lg flex items-center justify-center text-2xl">🐍</div>
+                        <div>
+                            <h3 class="font-bold text-gray-900">100 Days of Code: Python</h3>
+                            <p class="text-sm text-gray-500">Udemy • Dr. Angela Yu</p>
+                        </div>
+                    </div>
+                    <button class="bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-100 transition">View Course</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

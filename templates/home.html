@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squad | Home</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons (Like, Comment, etc.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- USERNAME MODAL (Forces user to pick a name) -->
+    <div id="username-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Welcome to Squad.</h2>
+            <p class="text-gray-600 mb-6">Choose a display name to start posting and connecting.</p>
+            <input type="text" id="username-input" class="w-full border border-gray-300 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="e.g. CodeWizard99">
+            <button id="save-username-btn" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition">
+                Start Building
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="window.location.href='/'">
+                    <span class="text-2xl font-bold text-green-600">Squad.</span>
+                </div>
+                
+                <!-- Links (Restored to your original paths) -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-green-600 font-medium border-b-2 border-green-600 pb-1">Home</a>
+                    <a href="/connect" class="text-gray-500 hover:text-green-600 transition">Connect</a>
+                    <a href="/squads" class="text-gray-500 hover:text-green-600 transition">Squads</a> 
+                    <a href="/discussion" class="text-gray-500 hover:text-green-600 transition">Discussion</a>
+                    <a href="/learning" class="text-gray-500 hover:text-green-600 transition">Learning</a>
+                </div>
+
+                <!-- Profile Area -->
+                <div class="flex items-center gap-3">
+                    <span id="nav-username" class="text-sm font-medium text-gray-600 hidden md:block"></span>
+                    <a href="/profile">
+                        <button class="bg-green-100 text-green-700 px-4 py-2 rounded-full hover:bg-green-200 transition text-sm font-bold">
+                            <i class="fas fa-user mr-2"></i>Profile
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-2xl mx-auto mt-8 px-4 pb-20">
+        
+        <!-- HERO / WELCOME CARD -->
+        <div class="bg-gradient-to-r from-green-600 to-green-700 p-8 rounded-xl shadow-lg text-center text-white mb-8">
+            <h1 class="text-3xl font-bold mb-2">Welcome to Squads</h1>
+            <p class="text-green-100 mb-0">The hub for STEM creators, builders, and dreamers.</p>
+        </div>
+
+        <!-- CREATE POST CARD -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+            <div class="flex gap-4 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500">
+                    <i class="fas fa-user"></i>
+                </div>
+                <input id="post-input" type="text" placeholder="What are you building today?" class="w-full bg-gray-50 border border-gray-200 rounded-full px-6 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 transition">
+            </div>
+            
+            <!-- Image URL Helper (Hidden by default, shown when needed) -->
+            <div id="image-url-container" class="hidden mb-4 pl-14">
+                <div class="flex gap-2">
+                    <input id="image-url-input" type="text" placeholder="Paste image URL here..." class="flex-1 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <button id="random-image-btn" class="bg-gray-100 text-gray-600 px-3 py-2 rounded-lg text-sm hover:bg-gray-200 whitespace-nowrap">
+                        <i class="fas fa-dice mr-1"></i> Random Tech Img
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pl-14">
+                <div class="flex gap-2">
+                    <button id="add-image-toggle" class="text-gray-500 hover:text-green-600 px-3 py-1 rounded-full hover:bg-green-50 transition text-sm">
+                        <i class="fas fa-image mr-2"></i>Photo
+                    </button>
+                    <button class="text-gray-500 hover:text-green-600 px-3 py-1 rounded-full hover:bg-green-50 transition text-sm">
+                        <i class="fas fa-link mr-2"></i>Link
+                    </button>
+                </div>
+                <button id="post-btn" class="bg-green-600 text-white px-6 py-2 rounded-full font-bold hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    Post
+                </button>
+            </div>
+        </div>
+
+        <!-- FEED FILTER -->
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold text-gray-800">For You</h2>
+            <select class="bg-transparent text-gray-500 text-sm focus:outline-none">
+                <option>Latest</option>
+                <option>Popular</option>
+            </select>
+        </div>
+
+        <!-- FEED CONTAINER -->
+        <div id="feed-container" class="space-y-6">
+            <!-- Loading State -->
+            <div class="text-center py-10 text-gray-400">
+                <i class="fas fa-circle-notch fa-spin fa-2x"></i>
+                <p class="mt-2">Loading squads...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FIREBASE & APP LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, arrayUnion, arrayRemove, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+        // ==========================================
+        //  STEP 1: YOUR FIREBASE CONFIGURATION
+        //  (Required for local use or Vercel)
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyChQvhsDT-SamdJPf7yD9NF_gaGoMVVs1U",
+            authDomain: "squad-app-8ac5f.firebaseapp.com",
+            projectId: "squad-app-8ac5f",
+            storageBucket: "squad-app-8ac5f.firebasestorage.app",
+            messagingSenderId: "93833093042",
+            appId: "1:93833093042:web:af062cca23bda06a838eab",
+            measurementId: "G-SMRCEH0GLY"
+        };
+
+        // Initialize Firebase
+        let app, auth, db;
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        
+        // Extract appId for use in collection paths
+        const appId = firebaseConfig.appId;
+
+
+        // State
+        let currentUser = null;
+        let userProfile = { name: 'Anonymous', uid: null };
+
+        // --- DOM ELEMENTS ---
+        const feedContainer = document.getElementById('feed-container');
+        const postInput = document.getElementById('post-input');
+        const postBtn = document.getElementById('post-btn');
+        const addImageToggle = document.getElementById('add-image-toggle');
+        const imageUrlContainer = document.getElementById('image-url-container');
+        const imageUrlInput = document.getElementById('image-url-input');
+        const randomImageBtn = document.getElementById('random-image-btn');
+        const modal = document.getElementById('username-modal');
+        const usernameInput = document.getElementById('username-input');
+        const saveUsernameBtn = document.getElementById('save-username-btn');
+        const navUsername = document.getElementById('nav-username');
+
+        // --- AUTHENTICATION & USER PROFILE ---
+        
+        async function initAuth() {
+            if (!auth) return; // Stop if config failed
+
+            // Check for existing username
+            const storedName = localStorage.getItem('squad_username');
+            if (storedName) {
+                userProfile.name = storedName;
+                navUsername.textContent = `Hi, ${storedName}`;
+            }
+
+            // Sign in anonymously to get a user
+            try {
+                await signInAnonymously(auth);
+            } catch (error) {
+                console.error("Authentication error:", error);
+                alert("Failed to connect to Firebase. Please check your connection and Firebase configuration.");
+                return;
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    currentUser = user;
+                    userProfile.uid = user.uid;
+                    
+                    // If no name stored, show modal
+                    if (!storedName) {
+                        modal.classList.remove('hidden');
+                    }
+                    
+                    // Start listening to data
+                    subscribeToFeed();
+                }
+            });
+        }
+
+        // Handle Username Save
+        saveUsernameBtn.addEventListener('click', () => {
+            const name = usernameInput.value.trim();
+            if (name) {
+                localStorage.setItem('squad_username', name);
+                userProfile.name = name;
+                navUsername.textContent = `Hi, ${name}`;
+                modal.classList.add('hidden');
+            }
+        });
+
+        // --- POST CREATION LOGIC ---
+
+        // Toggle Image Input
+        addImageToggle.addEventListener('click', () => {
+            imageUrlContainer.classList.toggle('hidden');
+        });
+
+        // Random Image Generator
+        randomImageBtn.addEventListener('click', () => {
+            // Picsum photos provides nice placeholders. We add a random seed to get different ones.
+            const randomSeed = Math.floor(Math.random() * 1000);
+            imageUrlInput.value = `https://picsum.photos/seed/${randomSeed}/800/500`;
+        });
+
+        // Create Post
+        postBtn.addEventListener('click', async () => {
+            if (!db) return; // Stop if no DB connection
+            
+            const text = postInput.value.trim();
+            const image = imageUrlInput.value.trim();
+
+            if (!text && !image) return;
+            if (!currentUser) return;
+
+            postBtn.disabled = true;
+            postBtn.textContent = "Posting...";
+
+            try {
+                // Rule 1: Use specific path for public data
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'posts'), {
+                    text: text,
+                    imageUrl: image || null,
+                    author: userProfile.name,
+                    authorUid: currentUser.uid,
+                    likes: [], // Array of UIDs
+                    timestamp: serverTimestamp() // Server time
+                });
+
+                // Reset Form
+                postInput.value = '';
+                imageUrlInput.value = '';
+                imageUrlContainer.classList.add('hidden');
+                
+            } catch (e) {
+                console.error("Error posting:", e);
+                alert("Failed to post. Check your internet or Firebase rules.");
+            } finally {
+                postBtn.disabled = false;
+                postBtn.textContent = "Post";
+            }
+        });
+
+
+        // --- FEED LOGIC (READING DATA) ---
+
+        let allComments = []; // Local cache of comments to filter in memory
+
+        function subscribeToFeed() {
+            if (!db) return;
+
+            // 1. Subscribe to Comments first (so they are ready when posts render)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'comments'), (snapshot) => {
+                allComments = [];
+                snapshot.forEach(doc => {
+                    allComments.push({ id: doc.id, ...doc.data() });
+                });
+                // Re-render comments if UI is open? 
+                // For simplicity in this v1, we just rely on the next post update or manual toggle.
+            }, (error) => console.error("Comments error:", error));
+
+            // 2. Subscribe to Posts
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'posts'), (snapshot) => {
+                feedContainer.innerHTML = ''; // Clear feed
+                
+                let posts = [];
+                snapshot.forEach(doc => {
+                    posts.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort in memory (Newest first)
+                posts.sort((a, b) => {
+                    const timeA = a.timestamp ? a.timestamp.seconds : 0;
+                    const timeB = b.timestamp ? b.timestamp.seconds : 0;
+                    return timeB - timeA;
+                });
+
+                if (posts.length === 0) {
+                    feedContainer.innerHTML = `
+                        <div class="text-center py-10 bg-white rounded-xl border border-gray-200">
+                            <i class="fas fa-ghost text-gray-300 text-4xl mb-3"></i>
+                            <p class="text-gray-500">It's quiet here... be the first to post!</p>
+                        </div>`;
+                    return;
+                }
+
+                posts.forEach(post => {
+                    renderPost(post);
+                });
+
+            }, (error) => {
+                console.error("Feed error:", error);
+                feedContainer.innerHTML = `<div class="text-red-500 text-center">Error loading feed. Check Console.</div>`;
+            });
+        }
+
+        function renderPost(post) {
+            const isLiked = post.likes && post.likes.includes(currentUser.uid);
+            const likeCount = post.likes ? post.likes.length : 0;
+            
+            // Filter comments for this post
+            const postComments = allComments.filter(c => c.postId === post.id)
+                .sort((a, b) => (a.timestamp?.seconds || 0) - (b.timestamp?.seconds || 0));
+
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden fade-in";
+            
+            // Generate HTML
+            let imageHtml = '';
+            if (post.imageUrl) {
+                // Use onerror to fallback if image is broken
+                imageHtml = `<img src="${post.imageUrl}" class="w-full h-80 object-cover bg-gray-100" onerror="this.style.display='none'">`;
+            }
+
+            let commentsHtml = postComments.map(c => `
+                <div class="text-sm mb-2">
+                    <span class="font-bold text-gray-900">${c.author}</span>
+                    <span class="text-gray-700">${c.text}</span>
+                </div>
+            `).join('');
+
+            const date = post.timestamp ? new Date(post.timestamp.seconds * 1000).toLocaleDateString() : 'Just now';
+
+            card.innerHTML = `
+                <!-- Header -->
+                <div class="p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-green-400 to-blue-500 flex items-center justify-center text-white font-bold">
+                            ${post.author.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-sm">${post.author}</h3>
+                            <p class="text-xs text-gray-500">${date}</p>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-gray-600"><i class="fas fa-ellipsis-h"></i></button>
+                </div>
+
+                <!-- Content -->
+                <div class="px-4 pb-2">
+                    <p class="text-gray-800 whitespace-pre-wrap">${post.text}</p>
+                </div>
+                ${imageHtml}
+
+                <!-- Actions -->
+                <div class="px-4 py-3 border-t border-gray-100 flex items-center gap-6">
+                    <button class="like-btn flex items-center gap-2 ${isLiked ? 'text-red-500' : 'text-gray-500 hover:text-red-500'} transition" data-id="${post.id}">
+                        <i class="${isLiked ? 'fas' : 'far'} fa-heart text-xl"></i>
+                        <span class="font-medium">${likeCount}</span>
+                    </button>
+                    <button class="comment-toggle flex items-center gap-2 text-gray-500 hover:text-green-600 transition" data-id="${post.id}">
+                        <i class="far fa-comment text-xl"></i>
+                        <span class="font-medium">${postComments.length}</span>
+                    </button>
+                    <button class="flex items-center gap-2 text-gray-500 hover:text-blue-500 transition ml-auto">
+                        <i class="far fa-paper-plane text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="bg-gray-50 px-4 py-3 border-t border-gray-100" id="comments-section-${post.id}">
+                    <div class="comments-list max-h-40 overflow-y-auto mb-3 scrollbar-thin">
+                        ${commentsHtml}
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="comment-input-${post.id}" placeholder="Add a comment..." class="flex-1 bg-white border border-gray-200 rounded-full px-4 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-green-500">
+                        <button class="send-comment-btn text-green-600 font-bold text-sm hover:text-green-700 disabled:opacity-50" data-id="${post.id}">Post</button>
+                    </div>
+                </div>
+            `;
+
+            // --- ATTACH EVENT LISTENERS ---
+            
+            // Like Handler
+            const likeBtn = card.querySelector('.like-btn');
+            likeBtn.addEventListener('click', async () => {
+                if (!currentUser) return;
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'posts', post.id);
+                if (isLiked) {
+                    await updateDoc(ref, { likes: arrayRemove(currentUser.uid) });
+                } else {
+                    await updateDoc(ref, { likes: arrayUnion(currentUser.uid) });
+                }
+            });
+
+            // Comment Post Handler
+            const commentBtn = card.querySelector('.send-comment-btn');
+            const commentInput = card.querySelector(`#comment-input-${post.id}`);
+            
+            commentBtn.addEventListener('click', async () => {
+                const text = commentInput.value.trim();
+                if(!text) return;
+                if(!currentUser) return;
+                
+                commentInput.value = ''; // clear immediately
+                
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'comments'), {
+                    postId: post.id,
+                    text: text,
+                    author: userProfile.name,
+                    authorUid: currentUser.uid,
+                    timestamp: serverTimestamp()
+                });
+            });
+
+            feedContainer.appendChild(card);
+        }
+
+        // Init
+        initAuth();
+
+    </script>
+</body>
+</html>

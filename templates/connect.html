@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squad | Connect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- NAVIGATION BAR (Same as Home) -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/"><span class="text-2xl font-bold text-green-600">Squad.</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-500 hover:text-green-600 transition">Home</a>
+                    <a href="/connect" class="text-green-600 font-medium">Connect</a>
+                    <a href="/squads" class="text-green-600 font-medium">Squads</a> 
+                    <a href="/discussion" class="text-gray-500 hover:text-green-600 transition">Discussion</a>
+                    <a href="/learning" class="text-gray-500 hover:text-green-600 transition">Learning</a>
+                </div>
+                <div>
+                    <a href ='/profile'><button class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition">Profile</button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Header Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Find Your Squad</h1>
+            <p class="text-gray-600">Join a team or recruit members for your next big idea.</p>
+        </div>
+
+        <!-- The "Feed" (Grid Layout) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: Looking for Team -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">Recruiting</span>
+                    <span class="text-gray-400 text-sm">2h ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI Traffic Control System</h3>
+                <p class="text-gray-600 text-sm mb-4">Building a computer vision model to optimize traffic lights in Lagos. Need a Python backend dev.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Python</span>
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">OpenCV</span>
+                </div>
+                <button class="w-full border border-green-600 text-green-600 font-medium py-2 rounded-lg hover:bg-green-50 transition">
+                    Apply to Join
+                </button>
+            </div>
+
+            <!-- Card 2: Looking for Team -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-full">Joining</span>
+                    <span class="text-gray-400 text-sm">5h ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Frontend Wizard</h3>
+                <p class="text-gray-600 text-sm mb-4">I specialize in React and Tailwind. Looking for a serious hackathon team for next weekend.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">React</span>
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Tailwind</span>
+                </div>
+                <button class="w-full bg-black text-white font-medium py-2 rounded-lg hover:bg-gray-800 transition">
+                    Send Message
+                </button>
+            </div>
+
+            <!-- Card 3: Recruiting -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">Recruiting</span>
+                    <span class="text-gray-400 text-sm">1d ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">EduTech Mobile App</h3>
+                <p class="text-gray-600 text-sm mb-4">Creating an app to help students learn physics visually. Need a UI/UX designer.</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Figma</span>
+                    <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Flutter</span>
+                </div>
+                <button class="w-full border border-green-600 text-green-600 font-medium py-2 rounded-lg hover:bg-green-50 transition">
+                    Apply to Join
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
